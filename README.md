@@ -83,7 +83,7 @@ flowchart LR
 
 ### 2. Installation
 ```bash
-git clone [https://github.com/nasserezzi/privacy-first-ai-agent.git](https://github.com/nasserezzi/privacy-first-ai-agent.git)
+git clone https://github.com/nasserezzi/privacy-first-ai-agent.git
 cd privacy-first-ai-agent
 pip install -r requirements.txt
 playwright install chromium
