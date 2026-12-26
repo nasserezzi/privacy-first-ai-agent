@@ -248,6 +248,12 @@ def save_to_gmail_drafts(to_email, subject, body, cv_path, lang="EN"):
 
 
 def main():
+    print(
+        "\n" + "=" * 54 + "\n"
+        "  Privacy-First Local AI Agent | By Nasser Ezzi\n"
+        "  Mode: Zero-Cloud (Ollama) | HITL Drafts Only\n"
+        + "=" * 54 + "\n"
+    )
     validate_config()
     processed = load_processed_emails()
 
