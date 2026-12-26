@@ -44,3 +44,76 @@ flowchart LR
     A --> B
     E -->|App Password + SSL| H
     H --> I
+```
+
+---
+
+## 🔒 Security & Privacy Controls Matrix
+
+| Threat / Risk | Architectural Control Implemented |
+| :--- | :--- |
+| **Credential Exposure** | Strict `.env` configuration with `python-dotenv` + `.gitignore` rules (zero hardcoded secrets). |
+| **Third-Party Data Leakage** | 100% local inference via Ollama; no resume data or prompts leave the local machine. |
+| **Unintended Spam / Reputational Harm** | Draft-only design (`IMAP APPEND`) enforces mandatory human inspection before sending. |
+| **Duplicate Outreach** | Local CSV state tracking prevents reprocessing previously handled contacts. |
+| **Aggressive Traffic / Abuse** | Built-in configurable rate limiting and scope restricted to publicly listed business contacts. |
+
+---
+
+## ⚙️ Tech Stack
+
+- **Language:** Python 3.10+
+- **Browser Automation:** Playwright
+- **HTML Parsing & Extraction:** BeautifulSoup4, Regex (`mailto:` & public contact endpoints)
+- **Local AI Engine:** Ollama (`qwen2.5:14b`) with structured JSON output
+- **Mail Transport:** `imaplib` (IMAP over SSL/TLS) + `email.mime`
+- **Secret Management:** `python-dotenv`
+
+---
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+- Python 3.10+
+- [Ollama](https://ollama.com/) installed locally with the model pulled:
+  ```bash
+  ollama pull qwen2.5:14b
+  ```
+- A Gmail account with **2-Step Verification** enabled and a dedicated **16-character App Password**.
+
+### 2. Installation
+```bash
+git clone [https://github.com/nasserezzi/privacy-first-ai-agent.git](https://github.com/nasserezzi/privacy-first-ai-agent.git)
+cd privacy-first-ai-agent
+pip install -r requirements.txt
+playwright install chromium
+```
+
+### 3. Configuration
+Copy the example environment file and fill in your local credentials (never commit `.env`):
+```bash
+cp .env.example .env
+```
+
+### 4. Run the Agent
+```bash
+python agent.py
+```
+Approved drafts will appear in your **Gmail Drafts** folder with your attachment ready for manual review.
+
+---
+
+## ⚖️ Responsible Use & Compliance
+
+This project is built strictly for **educational and personal productivity purposes**:
+- Designed to process **publicly listed corporate contact information** only.
+- Enforces **Human-in-the-Loop** verification; automated bulk emailing is intentionally excluded by architecture.
+- Users are solely responsible for respecting website Terms of Service, rate limits, and applicable data protection regulations (such as Saudi **PDPL**).
+
+---
+
+## 👤 Author
+
+**Nasser Ezzi**  
+B.S. Candidate in Information Technology (Cybersecurity Track) — Saudi Electronic University  
+Focus Areas: Security Architecture, Infrastructure Security, Local AI Privacy & Automation
